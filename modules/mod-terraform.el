@@ -31,6 +31,16 @@
   :hook ((terraform-mode . eglot-ensure)
          (terraform-mode . terraform-format-on-save-mode)))
 
+(add-to-list 'auto-mode-alist '("\\.tfvars\\'" . hcl-mode))
+
+(defun u/hcl-tfvars-format-on-save ()
+  "Activate format-on-save mode in HCL mode."
+  (when (eq major-mode 'hcl-mode)
+    (require 'terraform-mode)
+    (terraform-format-on-save-mode 1)))
+
+(add-hook 'hcl-mode-hook #'u/hcl-tfvars-format-on-save)
+
 ;;;; Language server setup
 
 (with-eval-after-load 'eglot
